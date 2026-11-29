@@ -240,7 +240,7 @@
     const CHEV = '<svg class="tl-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
     const wrap = document.createElement("div");
     wrap.innerHTML = `<h4 class="of-title">Công cụ văn phòng</h4>` + TOOLS.map((t) =>
-      `<details class="tl-card" id="tl-${t.id}"><summary><span class="tl-ic">${t.icon}</span><span class="tl-t"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></span>${CHEV}</summary><div class="tl-body">${t.html}</div></details>`
+      `<details class="tl-card" id="tl-${t.id}"><summary><span class="tl-t"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></span>${CHEV}</summary><div class="tl-body">${t.html}</div></details>`
     ).join("");
     section.append(...wrap.childNodes);
 

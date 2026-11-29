@@ -380,5 +380,10 @@ html body .gd-n, html body .tl-code { background: var(--accent); color: var(--on
 html body .sn-card .sn-btn.main { background: var(--accent); border-color: transparent; color: var(--on-accent); }
 html body .sn-card .sn-btn.main:hover { background: var(--accent-strong); filter: none; }
 
+
+/* Shop: không còn icon/emoji; ô ảnh trống và chữ Random trung tính */
+.sx-cover { background: var(--card-2); }
+.sx-rveil b { text-shadow: none; }
+
 /* ---------- Giảm chuyển động nếu máy yêu cầu ---------- */
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

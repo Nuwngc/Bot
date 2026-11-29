@@ -63,7 +63,7 @@
 .sx-toprow:last-child { border-bottom: 0; }
 .sx-toprow.me { background: rgba(205, 164, 94, .22); }
 .sx-toprow span:first-child { display: flex; align-items: center; gap: .45rem; min-width: 0; color: #2f55c7; font-weight: 500; font-size: .9rem; }
-.sx-toprow em { font-style: normal; font-size: 1.25rem; line-height: 1; }
+.sx-toprow em { font-style: normal; font-size: .85rem; font-weight: 700; line-height: 1; min-width: 1.5rem; text-align: center; opacity: .8; }
 .sx-toprow span b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .sx-toprow > b { flex: none; padding: .12rem .7rem; border-radius: 999px; font-size: .76rem; font-weight: 600; color: #052c36; background: #0dcaf0; font-variant-numeric: tabular-nums; }
 
@@ -205,3 +205,6 @@
 .sh-vwitem { padding: .75rem .8rem .2rem; border-radius: 14px; background: var(--raised); border: 1px solid var(--line); }
 .sh-vwhead { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
 .sh-vwhead b { flex: 1 1 100%; overflow-wrap: anywhere; font-size: .92rem; }
+
+/* Không còn biểu tượng emoji: game/acc chưa có ảnh thì ẩn ô ảnh, chỉ hiện tên và số liệu */
+.sx-cover:has(> .sx-emoji), .sx-shot:has(.sx-emoji) { display: none; }

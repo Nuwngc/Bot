@@ -315,7 +315,7 @@
   panel.hidden = true;
   panel.innerHTML = `<section>
     <div class="tl-hero"><h2>Công cụ tiện ích</h2><p>Các tiện ích nhỏ cho bạn dùng ngay, chạy trên trình duyệt và không lưu dữ liệu của bạn.</p></div>
-    ${TOOLS.map((t) => `<details class="tl-card" id="tl-${t.id}"><summary><span class="tl-ic">${t.icon}</span><span class="tl-t"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></span>${CHEV}</summary><div class="tl-body">${t.html}</div></details>`).join("")}
+    ${TOOLS.map((t) => `<details class="tl-card" id="tl-${t.id}"><summary><span class="tl-t"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></span>${CHEV}</summary><div class="tl-body">${t.html}</div></details>`).join("")}
   </section>`;
   const after = document.getElementById("tab-plan");
   if (after) after.after(panel); else (document.querySelector(".wrap") || document.body).append(panel);

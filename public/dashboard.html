@@ -24,18 +24,16 @@
     <h1><a class="logo" id="logo" href="/dashboard.html" title="Tải lại trang" aria-label="Tải lại trang"><img src="/logo.svg" width="40" height="40" alt=""></a><span>Bảng điều khiển bot</span></h1>
     <span class="who"><span id="who"></span> · <a href="#" id="logout">Đăng xuất</a></span>
     <button class="wallet-chip" id="walletChip" type="button" aria-label="Số dư ví. Bấm để nạp tiền">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v3M4 7v11a2 2 0 0 0 2 2h13V8H6a2 2 0 0 1-2-1zM16 14h2"/></svg>
       <b id="chipBal">…</b><small>coin</small><span class="plus" aria-hidden="true">+</span>
     </button>
   </header>
 
   <div class="live" id="live" hidden>
     <span class="live-chip" id="liveOnlineChip"><i class="live-dot"></i><b id="liveOnline">0</b> đang online</span>
-    <span class="live-chip" id="liveBotsChip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg><b id="liveBots">0</b> bot đang chạy</span>
+    <span class="live-chip" id="liveBotsChip"><b id="liveBots">0</b> bot đang chạy</span>
   </div>
 
   <div class="notice" id="mailNotice" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg>
     <span id="mailNoticeText"></span>
     <button type="button" class="link-btn" id="mailNoticeGo"></button>
     <button type="button" class="notice-x" id="mailNoticeX" aria-label="Ẩn nhắc nhở">×</button>

@@ -133,7 +133,7 @@
     const contacts = s.showContacts ? s.contacts || [] : [];
     const cards = contacts.map((c) => {
       const k = kindOf(c.kind);
-      return `<a class="sc-card" href="${ea(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer"><span class="sc-ico" style="--bg:${COLOR[k]}">${ICON[k]}</span><span class="sc-name">${ea(c.label)}</span></a>`;
+      return `<a class="sc-card" href="${ea(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer"><span class="sc-name">${ea(c.label)}</span></a>`;
     }).join("");
     const links = (s.links || []).map((l) => `<a${LINK_CLASS[l.color] ? ` class="${LINK_CLASS[l.color]}"` : ""} href="${ea(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${ea(l.label)}</a>`).join("");
     const f = el("footer", "site-foot",

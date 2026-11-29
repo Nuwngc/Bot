@@ -49,7 +49,7 @@
           <h3 class="sx-title">Danh sách Games</h3>
           <div class="sx-games" id="shGameGrid"><div class="empty loading">Đang tải…</div></div>
           <div id="shRandHome" hidden>
-            <h3 class="sx-title">🎲 Mua Random</h3>
+            <h3 class="sx-title">Mua Random</h3>
             <div class="sx-rands" id="shRandGrid"></div>
           </div>
         </div>
@@ -89,7 +89,7 @@
         <input type="hidden" id="shGameId">
         <div class="lc-grid">
           <div class="field"><label for="shGameName2">Tên game</label><input type="text" id="shGameName2" maxlength="40" placeholder="Liên Quân Mobile"></div>
-          <div class="field"><label for="shGameEmoji">Biểu tượng</label><input type="text" id="shGameEmoji" maxlength="4" placeholder="🎮"></div>
+          <input type="hidden" id="shGameEmoji">
         </div>
         <div class="field"><label>Ảnh bìa game (hiện ở danh sách game, không bắt buộc)</label><div id="shGamePick"></div></div>
         <label class="lc-check"><input type="checkbox" id="shGameActive" checked> Đang mở bán</label>
@@ -107,7 +107,7 @@
         <input type="hidden" id="shPoolId">
         <div class="lc-grid">
           <div class="field"><label for="shPoolName">Tên mục</label><input type="text" id="shPoolName" maxlength="40" placeholder="Random Liên Quân"></div>
-          <div class="field"><label for="shPoolEmoji">Biểu tượng</label><input type="text" id="shPoolEmoji" maxlength="4" placeholder="🎲"></div>
+          <input type="hidden" id="shPoolEmoji">
           <div class="field"><label for="shPoolPrice">Giá (coin)</label><input type="text" id="shPoolPrice" inputmode="numeric" placeholder="10000"></div>
         </div>
         <div class="field"><label>Ảnh banner (hiện ở thẻ random, không bắt buộc; để trống thì lấy ảnh của acc random mới nhất)</label><div id="shPoolPick"></div></div>
@@ -158,7 +158,7 @@
         <button type="button" data-st="sold">Đã bán</button>
       </div>
       <div class="sh-vwbar" id="shViewBar">
-        <span class="hint" id="shViewState">🔒 Acc đang được mã hoá.</span>
+        <span class="hint" id="shViewState">Acc đang được mã hoá.</span>
         <button type="button" id="shViewAll">Xem acc đang lọc</button>
         <button type="button" id="shViewLock" hidden>Khoá lại</button>
       </div>
@@ -351,7 +351,7 @@
 
   const cover = (g) => g.image
     ? `<img src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
-    : `<i class="sx-emoji">${esc(g.emoji)}</i>`;
+    : `<i class="sx-emoji" aria-hidden="true"></i>`;
 
   // Banner thẻ Random: ảnh của mục (admin chọn, hoặc ảnh acc random mới nhất); chưa có ảnh thì nền tối + xúc xắc
   const rcover = (p) => (p.image
@@ -374,12 +374,12 @@
     $("shRandHome").hidden = !rg.length;
     $("shRandGrid").innerHTML = rg.map((p) => `
       <div class="sx-rand">
-        ${rcover(p)}<span class="sx-rveil"><i>🎲</i><b>Random</b></span><em class="sx-badge">${esc(p.emoji)} Random</em></span>
+        ${rcover(p)}<span class="sx-rveil"><b>Random</b></span><em class="sx-badge">Random</em></span>
         <div class="sx-rbody">
           <h4>${esc(p.name)}</h4>
           <p>${p.stock ? "Nhận ngẫu nhiên 1 acc trong mục này. Bạn không biết trước là acc gì và không chọn lại được." : "Mục này tạm hết acc, quay lại sau nhé."}</p>
           <div class="sx-nums"><span>Còn lại: <b>${fmt(p.stock)}</b> acc</span><span>Đã bán: <b>${fmt(p.sold)}</b></span></div>
-          <button type="button" class="sx-btn gold lg" data-rand="${p.id}" ${p.stock ? "" : "disabled"}>🎲 Mở random · ${fmt(p.price)} coin</button>
+          <button type="button" class="sx-btn gold lg" data-rand="${p.id}" ${p.stock ? "" : "disabled"}>Mở random · ${fmt(p.price)} coin</button>
         </div>
       </div>`).join("");
   }
@@ -434,10 +434,9 @@
       const d = await api("/leaderboard");
       const top = (d.top || []).slice(0, 6);
       topHasData = top.length > 0;
-      const medal = ["🥇", "🥈", "🥉"];
       $("shTop").innerHTML = topHasData
         ? `<h3>TOP NẠP TIỀN${d.label ? " · " + esc(d.label) : ""}</h3>` +
-          top.map((r, i) => `<div class="sx-toprow${r.me ? " me" : ""}"><span><em>${medal[i] || "🎖️"}</em><b>${esc(r.name)}</b></span><b>${fmt(r.total)} coin</b></div>`).join("")
+          top.map((r, i) => `<div class="sx-toprow${r.me ? " me" : ""}"><span><em>${i + 1}</em><b>${esc(r.name)}</b></span><b>${fmt(r.total)} coin</b></div>`).join("")
         : "";
       $("shTop").hidden = cur !== 0 || !topHasData;
     } catch (_) { /* bảng xếp hạng chỉ là phụ, lỗi thì bỏ qua */ }
@@ -546,7 +545,7 @@
     ? `<img class="sh-thumb" src="${esc(url)}" alt="" loading="lazy" data-zoom="${esc(url)}" referrerpolicy="no-referrer">`
     : `<span class="sh-thumb none">${label || "Chưa có ảnh"}</span>`;
 
-  const gamePick = imgPicker($("shGamePick"), { hint: "Ảnh ngang tỉ lệ 4:3 trông đẹp nhất. Không có ảnh thì hiện biểu tượng." });
+  const gamePick = imgPicker($("shGamePick"), { hint: "Ảnh ngang tỉ lệ 4:3 trông đẹp nhất. Không có ảnh thì hiện ô trống." });
   const accPick = imgPicker($("shAccPick"));
 
   function syncKindForm() {
@@ -574,8 +573,8 @@
 
     $("shGameAdmin").innerHTML = adm.games.map((g) => `
       <div class="user${g.active ? "" : " off"}">
-        ${thumb(g.image_url, esc(g.emoji))}
-        <span class="name">${esc(g.emoji)} ${esc(g.name)}</span>
+        ${thumb(g.image_url)}
+        <span class="name">${esc(g.name)}</span>
         <span class="tag">${fmt(g.stock.normal)} acc thường</span>
         <span class="spacer"></span>
         <button type="button" data-gedit="${g.id}">Sửa</button>
@@ -584,8 +583,8 @@
 
     $("shPoolAdmin").innerHTML = (adm.pools || []).map((p) => `
       <div class="user${p.active ? "" : " off"}">
-        ${thumb(p.image_url, esc(p.emoji))}
-        <span class="name">${esc(p.emoji)} ${esc(p.name)}</span>
+        ${thumb(p.image_url)}
+        <span class="name">${esc(p.name)}</span>
         <span class="tag ok">${fmt(p.price)} coin</span>
         <span class="tag">${fmt(p.stock.available)} acc còn</span>
         <span class="tag">${fmt(p.stock.sold)} đã bán</span>
@@ -594,11 +593,11 @@
         <button type="button" class="danger" data-pdel="${p.id}">Xoá</button>
       </div>`).join("") || `<div class="empty">Chưa có mục random nào. Tạo mục ở form bên dưới.</div>`;
     const keepPool = $("shAccPool").value;
-    $("shAccPool").innerHTML = (adm.pools || []).map((p) => `<option value="${p.id}">${esc(p.emoji)} ${esc(p.name)}</option>`).join("");
+    $("shAccPool").innerHTML = (adm.pools || []).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
     if (keepPool) $("shAccPool").value = keepPool;
 
     const keep = $("shAccGame").value;
-    $("shAccGame").innerHTML = adm.games.map((g) => `<option value="${g.id}">${esc(g.emoji)} ${esc(g.name)}</option>`).join("");
+    $("shAccGame").innerHTML = adm.games.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join("");
     if (keep) $("shAccGame").value = keep;
 
     $("shStock").innerHTML = adm.accounts.length
@@ -874,7 +873,7 @@
   function paintView() {
     const on = isUnlocked();
     const mins = Math.max(1, Math.ceil((unlockedUntil - Date.now()) / 60e3));
-    $("shViewState").textContent = on ? `🔓 Đã mở khoá, còn khoảng ${mins} phút.` : "🔒 Acc đang được mã hoá. Bấm Xem rồi nhập khoá xem.";
+    $("shViewState").textContent = on ? `Đã mở khoá, còn khoảng ${mins} phút.` : "Acc đang được mã hoá. Bấm Xem rồi nhập khoá xem.";
     $("shViewLock").hidden = !on;
   }
   setInterval(() => { if (!$("shAdmin").hidden) paintView(); }, 15e3);
