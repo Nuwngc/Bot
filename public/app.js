@@ -76,14 +76,30 @@ async function loadMe() {
   }
 }
 
-/** Ẩn tab Facebook / Zalo nếu admin đã ẩn (chỉ ẩn với người dùng thường) */
-function applySections(sec) {
-  sec = sec || { fb: true, zalo: true };
-  for (const name of ["fb", "zalo"]) {
+/**
+ * Ẩn các tab mà admin đã ẩn (chỉ ẩn với người dùng thường; admin luôn thấy hết).
+ * sec = { fb: true, shop: false, ... } do server trả về ở /me: true là được thấy.
+ * Một số tab (Shop acc, Công cụ, Hướng dẫn, Vượt link) do JS tự thêm vào sau, nên theo dõi thanh tab để ẩn cả nút thêm sau này.
+ */
+let sectionState = null;
+function syncSections() {
+  if (!sectionState) return;
+  for (const [name, visible] of Object.entries(sectionState)) {
     const b = document.querySelector(`#tabs button[data-tab="${name}"]`);
-    if (b) b.hidden = !sec[name];
+    if (b && b.hidden === visible) b.hidden = !visible;
   }
-  // Đang đứng ở tab vừa bị ẩn thì chuyển sang tab còn lại
+  const chip = document.getElementById("walletChip");
+  if (chip) chip.hidden = sectionState.wallet === false;   // ẩn Nạp tiền thì cũng ẩn ô số dư (bấm vào là sang tab Nạp tiền)
+}
+function applySections(sec) {
+  sectionState = sec || null;
+  syncSections();
+  const tabs = document.getElementById("tabs");
+  if (tabs && !applySections.watching) {
+    applySections.watching = true;
+    new MutationObserver(() => { syncSections(); if (typeof showTab === "function") showTab(current); }).observe(tabs, { childList: true });
+  }
+  // Đang đứng ở tab vừa bị ẩn thì chuyển sang tab còn hiện
   if (typeof showTab === "function") showTab(current);
 }
 
@@ -436,9 +452,12 @@ $("orders").addEventListener("click", async (e) => {
   }
 });
 
-/* ---------- Admin: ẩn mục Facebook / Zalo ---------- */
+/* ---------- Admin: ẩn mục với người dùng thường ---------- */
 
-const SECTIONS = { fb: "Facebook", zalo: "Zalo" };
+const SECTIONS = {
+  fb: "Facebook", zalo: "Zalo", wallet: "Nạp tiền", linkcoin: "Vượt link", shop: "Shop acc",
+  rank: "Xếp hạng", plan: "Thanh toán", tools: "Công cụ", guide: "Hướng dẫn", profile: "Cá nhân",
+};
 
 /** Mỗi mục một dòng: tên + trạng thái + nút (Ẩn khi đang hiện, Hiện lại khi đã ẩn) */
 function renderSections(s) {

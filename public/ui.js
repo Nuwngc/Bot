@@ -160,7 +160,7 @@
     let queued = false;
     const resync = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; sync(); }); };
     sync();
-    new MutationObserver(resync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    new MutationObserver(resync).observe(tabs, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });   // childList: tab do JS thêm vào sau (Shop acc, Công cụ, Hướng dẫn) cũng lên menu ngay
     const who = document.getElementById("who");
     if (who) new MutationObserver(resync).observe(who, { childList: true, characterData: true, subtree: true });
     burger.onclick = () => set(!document.body.classList.contains("menu-open"));

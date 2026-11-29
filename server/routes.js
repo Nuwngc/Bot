@@ -89,14 +89,27 @@ router.use(auth.requireLogin);
 emailAuth.registerPrivate(router);
 emailAuth.registerAdmin(router, auth.requireAdmin);
 
-/** Muc Facebook / Zalo nao nguoi dung nay duoc thay */
+/**
+ * Cac muc admin co the an voi nguoi dung thuong. Khoa trung ten tab tren web; trang thai luu o setting "hide_<khoa>" ("1" = dang an).
+ * Admin luon thay het.
+ */
+const HIDEABLE = ["fb", "zalo", "wallet", "linkcoin", "shop", "rank", "plan", "tools", "guide", "profile"];
+
+/** Muc nao nguoi dung nay duoc thay */
 function sectionsFor(user) {
   const isAdmin = user.role === "admin";
-  return {
-    fb: isAdmin || getSetting("hide_fb") !== "1",
-    zalo: isAdmin || getSetting("hide_zalo") !== "1",
-  };
+  const out = {};
+  for (const k of HIDEABLE) out[k] = isAdmin || getSetting("hide_" + k) !== "1";
+  return out;
 }
+
+/** Muc bi an thi nguoi dung thuong cung khong goi duoc API cua muc do (Facebook / Zalo da co chan rieng trong fbRoutes / zaloRoutes) */
+const hideGuard = (key) => (req, res, next) => {
+  if (req.user && req.user.role !== "admin" && getSetting("hide_" + key) === "1") {
+    return res.status(404).json({ error: "Muc nay hien khong kha dung" });
+  }
+  next();
+};
 
 /**
  * So nguoi dang online + so bot dang hoat dong. Trang goi moi ~20 giay, moi lan goi la mot nhip online.
@@ -400,7 +413,7 @@ router.get("/admin/settings", auth.requireAdmin, (req, res) => {
 });
 
 router.post("/admin/settings", auth.requireAdmin, (req, res) => {
-  const allowed = ["signup_open", "trial_days", "bank_id", "bank_account", "bank_owner", "pay_note", "global_ai_model", "global_ai_system", "hide_fb", "hide_zalo"];
+  const allowed = ["signup_open", "trial_days", "bank_id", "bank_account", "bank_owner", "pay_note", "global_ai_model", "global_ai_system", ...HIDEABLE.map((k) => "hide_" + k)];
   for (const k of allowed) {
     if (k in (req.body || {})) setSetting(k, req.body[k]);
   }
@@ -427,6 +440,12 @@ function safeCount(json) {
     return 0;
   }
 }
+
+// Chan API cua cac muc admin da an (dat truoc cac register ben duoi). Nap tien / Thanh toan / Ca nhan / Huong dan chi an tren giao dien vi cac muc khac dung chung du lieu cua chung.
+router.use("/shop", hideGuard("shop"));
+router.use(["/tempmail", "/tts", "/pagetext", "/translate"], hideGuard("tools"));
+router.use("/linkcoin", hideGuard("linkcoin"));
+router.use("/leaderboard", hideGuard("rank"));
 
 wallet.register(router, auth);
 require("./toolcfg").register(router, auth); // phai dat truoc tempmail / tts / pagetext (chan cong cu bi an hoac co gia)

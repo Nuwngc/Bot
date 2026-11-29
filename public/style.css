@@ -1276,3 +1276,5 @@ body:has(> .drawer) .top-actions .skin-btn { display: none; }   /* trang có men
 .drawer-foot .skin-btn { width: 100%; }
 .drawer-brand .wm { display: grid; line-height: 1.25; }
 .drawer-brand .wm small { display: none; }
+
+.wallet-chip[hidden] { display: none; }   /* admin ẩn mục Nạp tiền */

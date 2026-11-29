@@ -324,8 +324,14 @@ const tabHidden = (name) => {
   return !b || b.hidden;
 };
 
+/** Tab đầu tiên còn hiện (dùng khi tab đang mở bị admin ẩn) */
+const firstVisibleTab = () => {
+  const b = [...$("tabs").querySelectorAll("button")].find((x) => !x.hidden && $("tab-" + x.dataset.tab));
+  return b ? b.dataset.tab : "plan";
+};
+
 function showTab(name) {
-  if (!$("tab-" + name) || tabHidden(name)) name = ["fb", "zalo", "plan"].find((n) => !tabHidden(n)) || "plan";
+  if (!$("tab-" + name) || tabHidden(name)) name = firstVisibleTab();
   current = name;
   for (const b of $("tabs").querySelectorAll("button")) b.classList.toggle("on", b.dataset.tab === name);
   for (const t of document.querySelectorAll(".tab")) t.hidden = t.id !== "tab-" + name;

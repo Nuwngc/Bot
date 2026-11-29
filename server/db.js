@@ -126,6 +126,15 @@ const DEFAULT_SETTINGS = {
   // Admin an ca muc Facebook / Zalo voi nguoi dung thuong ("1" = dang an)
   hide_fb: "0",
   hide_zalo: "0",
+  // Cac muc khac cung an duoc (xem HIDEABLE trong routes.js)
+  hide_wallet: "0",
+  hide_linkcoin: "0",
+  hide_shop: "0",
+  hide_rank: "0",
+  hide_plan: "0",
+  hide_tools: "0",
+  hide_guide: "0",
+  hide_profile: "0",
 };
 
 function getSetting(key) {
