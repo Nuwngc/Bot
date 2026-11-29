@@ -12,7 +12,7 @@
 
   const css = document.createElement("style");
   css.textContent = `
-  .zq{margin:.4rem 0 1.1rem;padding:1rem;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(var(--glow),0.03),rgba(var(--glow),0.03)),var(--panel)}
+  .zq{margin:.4rem 0 1.1rem;padding:1rem;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(var(--tint-a),calc(.1 * var(--tk))),rgba(var(--tint-b),calc(.1 * var(--tk)))),var(--panel)}
   .zq-note{margin:.6rem 0 0;font-size:.82rem;color:var(--dim)}
   .zq-panel{margin-top:1rem;text-align:center}
   .zq-qr{position:relative;display:inline-block;min-width:11rem;min-height:11rem;border-radius:16px;background:#fff;padding:8px;line-height:0}

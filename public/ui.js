@@ -6,11 +6,36 @@
     get: () => { try { return localStorage.getItem("theme"); } catch { return null; } },
     set: (v) => { try { localStorage.setItem("theme", v); } catch {} },
   };
+  /* Hai kiểu giao diện: "nckx" (mới, mặc định) và "pink" (hồng cũ). Kiểu mới nằm trong /nckx.css; chọn hồng cũ thì tắt file đó đi. */
+  const SKINS = {
+    nckx: { label: "Giao diện mới", logo: "/logo.svg", icon: "/logo-192.png", color: ["#000000", "#ffffff"] },
+    pink: { label: "Giao diện hồng cũ", logo: "/logo-pink.svg", icon: "/logo-192-pink.png", color: ["#0e1124", "#f4f5fb"] },
+  };
+  const skinStore = {
+    get: () => { try { return localStorage.getItem("skin"); } catch { return null; } },
+    set: (v) => { try { localStorage.setItem("skin", v); } catch {} },
+  };
+  const curSkin = () => (root.dataset.skin === "pink" ? "pink" : "nckx");
+  const themeColor = () => { const m = $("meta[name=theme-color]"); if (m) m.content = SKINS[curSkin()].color[root.dataset.theme === "light" ? 1 : 0]; };
+  const applySkin = (k) => {
+    root.dataset.skin = k;
+    const css = document.getElementById("nckxCss"); if (css) css.disabled = k === "pink";
+    document.querySelectorAll('img[src="/logo.svg"], img[src="/logo-pink.svg"]').forEach((i) => i.setAttribute("src", SKINS[k].logo));
+    const fav = $("link[rel=icon]"); if (fav) fav.href = SKINS[k].logo;
+    const ap = $("link[rel=apple-touch-icon]"); if (ap) ap.href = SKINS[k].icon;
+    const to = SKINS[k === "pink" ? "nckx" : "pink"];
+    document.querySelectorAll(".skin-btn").forEach((b) => {
+      b.querySelector("span").textContent = to.label;
+      b.setAttribute("aria-label", "Chuyển sang " + to.label.toLowerCase()); b.title = "Chuyển sang " + to.label.toLowerCase();
+    });
+    themeColor();
+  };
   const apply = (t) => {
     root.dataset.theme = t;
     document.querySelectorAll(".theme-toggle").forEach((b) => b.setAttribute("aria-checked", t === "light"));
-    const m = $("meta[name=theme-color]"); if (m) m.content = t === "light" ? "#ffffff" : "#000000";
+    themeColor();
   };
+  root.dataset.skin = skinStore.get() === "pink" ? "pink" : "nckx";
   apply(root.dataset.theme || store.get() || "dark");
   const flip = () => { const t = root.dataset.theme === "light" ? "dark" : "light"; apply(t); store.set(t); };
 
@@ -37,9 +62,16 @@
     b.setAttribute("role", "switch"); b.setAttribute("aria-checked", root.dataset.theme === "light"); b.onclick = flip; return b;
   };
 
+  const PALETTE = '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>';
+  const skinBtn = () => {
+    const b = btn("skin-btn", "Đổi giao diện", PALETTE + "<span></span>");
+    b.onclick = () => { const k = curSkin() === "pink" ? "nckx" : "pink"; skinStore.set(k); applySkin(k); };
+    return b;
+  };
+
   /* Cụm nút góc phải: sáng/tối (+ 3 gạch ở trang bảng điều khiển) */
   const bar = $(".topbar"), actions = el("div", "top-actions" + (bar ? "" : " floating"));
-  actions.append(toggle());
+  actions.append(skinBtn(), toggle());
   const chip = document.getElementById("walletChip");
   if (chip) actions.prepend(chip);
   (bar || document.body).append(actions);
@@ -57,12 +89,12 @@
     drawer.id = "drawer"; drawer.setAttribute("aria-label", "Menu");
     const user = el("strong", "drawer-user"), nav = el("nav");
     const close = btn("drawer-close", "Đóng menu", '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>');
-    const brand = el("a", "drawer-brand", '<img src="/logo.svg" width="32" height="32" alt=""><span class="wm"><b>Bảng điều khiển</b><small>Bot Facebook · Zalo</small></span>');
+    const brand = el("a", "drawer-brand", '<img src="' + SKINS[curSkin()].logo + '" width="32" height="32" alt=""><span class="wm"><b>Bảng điều khiển bot</b><small>Facebook · Zalo</small></span>');
     brand.href = "/dashboard.html"; brand.setAttribute("aria-label", "Tải lại trang");
     const head = el("div", "drawer-head"); head.append(user, close);
     const row = el("div", "drawer-row", "<span>Giao diện sáng</span>"); row.append(toggle());
     const out = btn("danger wide logout-btn", "Đăng xuất", ic("M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9") + "<span>Đăng xuất</span>"); out.onclick = () => { set(false); document.getElementById("logout")?.click(); };
-    const foot = el("div", "drawer-foot"); foot.append(row, out);
+    const foot = el("div", "drawer-foot"); foot.append(row, skinBtn(), out);
     drawer.append(brand, head, nav, foot); document.body.append(scrim, drawer);
 
     /* Nhóm có danh sách sổ xuống: các nút tab có data-group sẽ gom vào một nhóm (hiện nay chỉ có "Quản trị", chỉ admin thấy).
@@ -184,6 +216,9 @@
 
   /* Hết hiệu ứng mở màn: bỏ độ trễ để chuyển tab hiện ngay */
   if (root.classList.contains("intro-on")) setTimeout(() => root.classList.add("intro-done"), 2200);
+
+  /* Áp kiểu giao diện đã chọn: đổi logo, nhãn nút, màu thanh trình duyệt */
+  applySkin(curSkin());
 
   /* Nạp các phần tự dựng bằng JS: tab Hướng dẫn, tab Công cụ, nút đăng nhập Zalo bằng QR (mỗi file tự bỏ qua nếu đã được nạp) */
   if (tabs) {

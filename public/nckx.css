@@ -43,6 +43,7 @@
   --shadow: 0 1px 2px rgba(0,0,0,.55);
   --pop-shadow: 0 18px 50px -14px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.04);
 
+  --tint-a: 255,255,255; --tint-b: 255,255,255; --tk: .3;   /* màu phụ của guide.js, tools.js, zaloqr.js: trắng, nhạt */
   --gold: #e2b04a; --silver: #c9c9c9; --bronze: #cf8a55;
   --r: 12px; --r-sm: 8px; --r-xs: 6px;
   --bar-h: 52px;
@@ -82,6 +83,7 @@ html[data-theme=light] {
   --shadow: 0 1px 2px rgba(0,0,0,.05);
   --pop-shadow: 0 18px 50px -16px rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.04);
 
+  --tint-a: 10,10,10; --tint-b: 10,10,10; --tk: .3;
   --gold: #a8730b; --silver: #6f6f6f; --bronze: #9a5a2b;
   color-scheme: light;
 }
@@ -360,6 +362,23 @@ html[data-theme=light] .login-card {
 
 .site-fab .fab { --bg: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 1px var(--hair-2), 0 8px 20px -8px rgba(0,0,0,.6); }
 .site-fab .fab:hover { background: var(--accent-strong); filter: none; }
+
+
+/* ---------- Thương hiệu 2 dòng, nút đổi giao diện ---------- */
+.drawer-brand .wm { min-width: 0; }
+.drawer-brand .wm b { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer-brand .wm small { display: block; }
+.skin-btn { font-size: .85rem; min-height: 2rem; }
+.top-actions .skin-btn { min-height: 2rem; padding: 0 .7rem; }
+.skin-btn svg { stroke-width: 1.7; }
+.drawer-foot .skin-btn { min-height: 2.25rem; color: var(--dim); }
+.drawer-foot .skin-btn:hover { color: var(--paper); }
+@media (max-width: 899px) { .top-actions .skin-btn { padding: 0; width: 2rem; } }
+
+/* chữ trên nền nhấn của các module JS (giao diện hồng cũ vẫn dùng chữ trắng trên nền gradient) */
+html body .gd-n, html body .tl-code { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+html body .sn-card .sn-btn.main { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+html body .sn-card .sn-btn.main:hover { background: var(--accent-strong); filter: none; }
 
 /* ---------- Giảm chuyển động nếu máy yêu cầu ---------- */
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
