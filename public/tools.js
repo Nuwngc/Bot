@@ -259,13 +259,13 @@
 
   const css = document.createElement("style");
   css.textContent = `
-  .tl-hero{padding:1.2rem;border-radius:20px;border:1px solid var(--line);margin-bottom:1rem;background:linear-gradient(135deg,rgba(167,125,255,.16),rgba(232,64,122,.18)),var(--panel)}
+  .tl-hero{padding:1.2rem;border-radius:20px;border:1px solid var(--line);margin-bottom:1rem;background:linear-gradient(135deg,rgba(var(--glow),0.048),rgba(var(--glow),0.054)),var(--panel)}
   .tl-hero h2{margin:0 0 .25rem;font-size:1.25rem}.tl-hero p{margin:0;color:var(--dim);font-size:.9rem;max-width:none}
   details.tl-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:.6rem;transition:border-color .3s,box-shadow .3s}
-  details.tl-card[open]{border-color:rgba(232,64,122,.4);box-shadow:0 14px 34px -24px var(--lamp)}
+  details.tl-card[open]{border-color:rgba(var(--glow),0.12);box-shadow:0 14px 34px -24px var(--lamp)}
   details.tl-card summary{display:flex;align-items:center;gap:.85rem;padding:.85rem 1rem;cursor:pointer;list-style:none}
   details.tl-card summary::-webkit-details-marker{display:none}
-  .tl-ic{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:12px;background:rgba(232,64,122,.14);box-shadow:inset 0 0 0 1px rgba(232,64,122,.3)}
+  .tl-ic{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:12px;background:rgba(var(--glow),0.042);box-shadow:inset 0 0 0 1px rgba(var(--glow),0.09)}
   .tl-ic svg{width:1.3rem;height:1.3rem;fill:none;stroke:var(--lamp);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .tl-t{flex:1;min-width:0}.tl-t b{display:block}.tl-t small{display:block;color:var(--dim);font-size:.8rem;line-height:1.35}
   .tl-chev{width:1.1rem;height:1.1rem;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
@@ -288,11 +288,11 @@
   .tl-maillist .tl-empty{padding:1rem;text-align:center;color:var(--dim);font-size:.9rem;border:1px dashed var(--line);border-radius:12px}
   .tl-maillist button{display:block;width:100%;text-align:left;padding:.65rem .8rem;border-radius:12px;overflow:visible}
   .tl-maillist button b{display:block;font-weight:600}.tl-maillist button small{display:block;color:var(--dim);font-size:.78rem;word-break:break-word}
-  .tl-maillist button.new{border-color:rgba(232,64,122,.55);box-shadow:0 0 0 3px rgba(232,64,122,.12)}
+  .tl-maillist button.new{border-color:rgba(var(--glow),0.165);box-shadow:0 0 0 3px rgba(var(--glow),0.036)}
   .tl-mailview{margin-top:.8rem;padding:.9rem;border-radius:14px;border:1px solid var(--line);background:var(--raised)}
   .tl-mailview h4{margin:0 0 .15rem;font-size:1rem}.tl-mailview .tl-mf{color:var(--dim);font-size:.8rem;margin-bottom:.6rem;word-break:break-word}
   .tl-codes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
-  .tl-code{font:700 1.3rem ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:.5rem .9rem;border-radius:12px;color:#fff;background:var(--grad);border:0}
+  .tl-code{font:700 1.3rem ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:.5rem .9rem;border-radius:12px;color:var(--on-accent);background:var(--accent);border:0}
   .tl-mailview pre{margin:.6rem 0;padding:.7rem;border-radius:10px;background:var(--field);white-space:pre-wrap;word-break:break-word;font:.85rem/1.55 inherit;max-height:16rem;overflow:auto}
   .tl-links{display:grid;gap:.3rem;font-size:.82rem}.tl-links a{color:var(--lamp2);word-break:break-all}
   .tl-lgtitle{margin:1.1rem 0 .2rem;font-size:.9rem;color:var(--lamp)}

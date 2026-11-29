@@ -39,8 +39,8 @@
   background: var(--raised);
 }
 .sn-card .sn-btn:hover { background: var(--hover); border-color: var(--line-strong); }
-.sn-card .sn-btn.main { background: var(--grad); border-color: transparent; color: #fff; flex: 1 1 100%; }
-.sn-card .sn-btn.main:hover { filter: brightness(1.08); background: var(--grad); }
+.sn-card .sn-btn.main { background: var(--accent); border-color: transparent; color: var(--on-accent); flex: 1 1 100%; }
+.sn-card .sn-btn.main:hover { background: var(--accent-strong); }
 .sn-card .sn-btn.soft { flex: 1 1 auto; }
 .sn-card .sn-btn.ghost { color: var(--dim); background: transparent; }
 @keyframes sn-fade { from { opacity: 0; } }

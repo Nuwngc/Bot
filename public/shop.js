@@ -11,7 +11,8 @@
   if (!document.getElementById("shopCss")) {
     const l = document.createElement("link");
     l.id = "shopCss"; l.rel = "stylesheet"; l.href = "/shop.css";
-    document.head.appendChild(l);
+    const nk = document.getElementById("nckxCss");
+    if (nk) document.head.insertBefore(l, nk); else document.head.appendChild(l);
   }
 
   /* ---------- Chèn nút tab + khung nội dung ---------- */

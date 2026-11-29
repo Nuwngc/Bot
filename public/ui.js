@@ -9,7 +9,7 @@
   const apply = (t) => {
     root.dataset.theme = t;
     document.querySelectorAll(".theme-toggle").forEach((b) => b.setAttribute("aria-checked", t === "light"));
-    const m = $("meta[name=theme-color]"); if (m) m.content = t === "light" ? "#f4f5fb" : "#0e1124";
+    const m = $("meta[name=theme-color]"); if (m) m.content = t === "light" ? "#ffffff" : "#000000";
   };
   apply(root.dataset.theme || store.get() || "dark");
   const flip = () => { const t = root.dataset.theme === "light" ? "dark" : "light"; apply(t); store.set(t); };
@@ -57,7 +57,7 @@
     drawer.id = "drawer"; drawer.setAttribute("aria-label", "Menu");
     const user = el("strong", "drawer-user"), nav = el("nav");
     const close = btn("drawer-close", "Đóng menu", '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>');
-    const brand = el("a", "drawer-brand", '<img src="/logo.svg" width="36" height="36" alt=""><span>Bảng điều khiển bot</span>');
+    const brand = el("a", "drawer-brand", '<img src="/logo.svg" width="32" height="32" alt=""><span class="wm"><b>Bảng điều khiển</b><small>Bot Facebook · Zalo</small></span>');
     brand.href = "/dashboard.html"; brand.setAttribute("aria-label", "Tải lại trang");
     const head = el("div", "drawer-head"); head.append(user, close);
     const row = el("div", "drawer-row", "<span>Giao diện sáng</span>"); row.append(toggle());

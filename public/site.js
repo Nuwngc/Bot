@@ -232,7 +232,8 @@
       l.rel = "stylesheet";
       l.href = "/site.css";
       l.onload = l.onerror = () => done();
-      document.head.append(l);
+      const nk = document.getElementById("nckxCss");
+      if (nk) document.head.insertBefore(l, nk); else document.head.append(l);
       setTimeout(done, 2500);
     });
   }
