@@ -53,6 +53,19 @@
       p("Bot Zalo có các game riêng như `/baucua`, `/dhbc`, `/taixiu`, `/masoi`. Một số game cần admin bot bật cho từng nhóm trước, ví dụ `/masoi on`. Bot không trả lời thì nhờ admin bot bật game cho nhóm.") +
       note("warn", "Bot Zalo cũng nên chạy bằng tài khoản phụ. Muốn chơi ma sói với bot, mọi người cần **nhắn cho bot một câu trước** để bot nhắn riêng được.") },
 
+    { id: "discord", title: "Bot Discord", html:
+      steps([
+        "Vào tab **Discord**, bấm **+ Thêm bot** và đặt tên. Nếu không thấy tab này thì quản trị viên chưa mở mục Discord.",
+        "Vào `discord.com/developers/applications`, tạo **New Application**, mở mục **Bot**, bấm **Reset Token** rồi sao chép token dán vào ô **Token** và bấm **Lưu token**.",
+        "Cũng ở mục **Bot** của Developer Portal, bật **Message Content Intent** và **Server Members Intent** rồi **Save Changes**.",
+        "Quay lại web, bấm **Mời bot vào server**, chọn server rồi cho phép. Sau đó bấm **Bật**.",
+      ]) +
+      p("Bot Discord có các game như bot Zalo: `!noitu`, `!baucua`, `!taixiu`, `!dhbc`, `!masoi`... Gõ `!help` trong server để xem đủ lệnh. Ma sói gửi vai qua tin nhắn riêng, nên mọi người cần bật nhận tin nhắn riêng từ thành viên server.") +
+      h("Chào thành viên mới") +
+      p("Trong mục **Chào thành viên mới** của bot, bật lời chào, chọn kênh (để trống thì dùng kênh hệ thống của server) và viết nội dung. Dùng `{user}` để nhắc tên người mới, `{name}` tên, `{server}` tên server, `{count}` số thành viên. Lưu xong có hiệu lực ngay.") +
+      p("Quản trị viên server cũng chỉnh riêng từng server ngay trong Discord bằng `!welcome bat`, `!welcome tat`, `!welcome kenh` (dùng kênh đang gõ), `!welcome noidung <văn bản>` và `!welcome thu` (gửi thử).") +
+      note("warn", "Chưa bật **Message Content Intent** thì bot không đọc được lệnh trong server, chưa bật **Server Members Intent** thì lời chào không hoạt động. Nhật ký của bot sẽ báo rõ thiếu cái nào. Đừng đưa token cho ai.") },
+
     { id: "cmds", title: "Lệnh của bot Messenger", html:
       p("Ký tự lệnh mặc định là `!`. Gõ `!help` để xem danh sách đầy đủ.") +
       h("Game") +

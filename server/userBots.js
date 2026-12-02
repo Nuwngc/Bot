@@ -3,16 +3,21 @@
 const { fq } = require("./fbBots");
 const zalo = require("./zalo");
 const manager = require("../src/bot/manager");
+const discord = require("../src/bot/discordManager");
+const { dq } = require("./discordBots");
 
 function stopUserBots(userId) {
   for (const b of fq.byUser.all(userId)) manager.stop(b.id);
   for (const z of zalo.zq.byUser.all(userId)) zalo.stop(z.id);
+  for (const d of dq.byUser.all(userId)) discord.stop(d.id);
 }
 
 function deleteUserBots(userId) {
   for (const b of fq.byUser.all(userId)) manager.forget(b.id);
   for (const z of zalo.zq.byUser.all(userId)) zalo.forget(z.id);
+  for (const d of dq.byUser.all(userId)) discord.forget(d.id);
   fq.delByUser.run(userId);
+  dq.delByUser.run(userId);
   zalo.zq.delByUser.run(userId);
 }
 
@@ -21,6 +26,7 @@ function summary(userId) {
   const user = require("./db").q.userById.get(userId);
   const fb = fq.byUser.all(userId);
   const zl = zalo.zq.byUser.all(userId);
+  const dc = dq.byUser.all(userId);
   const on = (s) => s === "running" || s === "starting";
   return {
     fbTotal: fb.length,
@@ -29,6 +35,8 @@ function summary(userId) {
     zaloTotal: zl.length,
     zaloRunning: zl.filter((z) => zalo.status(z.id).status === "running").length,
     zaloPaid: zl.filter((z) => billing.isBotActive(user, z)).length,
+    discordTotal: dc.length,
+    discordRunning: dc.filter((d) => on(discord.status(d.id).status)).length,
   };
 }
 

@@ -42,6 +42,7 @@
   <nav class="tabs" id="tabs">
     <button data-tab="fb" class="on">Facebook</button>
     <button data-tab="zalo">Zalo</button>
+    <button data-tab="discord">Discord</button>
     <button data-tab="wallet">Nạp tiền</button>
     <button data-tab="rank">Xếp hạng</button>
     <button data-tab="plan">Thanh toán</button>
@@ -205,6 +206,87 @@
 
       <h3>Nhật ký</h3>
       <div class="log" id="zlLog"><div class="empty">Chưa có gì.</div></div>
+    </section>
+  </div>
+
+  <!-- ================= Discord ================= -->
+  <div class="tab" id="tab-discord" hidden>
+    <section>
+      <div class="list-head">
+        <h2>Bot Discord</h2>
+        <button class="primary" id="dcAdd">+ Thêm bot</button>
+      </div>
+      <p class="state-meta" id="dcSlots"></p>
+      <div class="bots" id="dcList"><div class="empty">Đang tải…</div></div>
+    </section>
+
+    <section id="dcDetail" hidden>
+      <div class="state">
+        <div class="state-line">
+          <span class="lamp" id="dcLamp"></span>
+          <span class="state-word" id="dcTitle"></span>
+        </div>
+        <p class="state-meta" id="dcMeta"></p>
+        <div class="row">
+          <button class="primary" id="dcStart">Bật</button>
+          <button id="dcStop">Tắt</button>
+          <button id="dcInvite" type="button" hidden>Mời bot vào server</button>
+        </div>
+      </div>
+
+      <h3>Token bot</h3>
+      <p class="hint" id="dcTokenHint">Chưa có token.</p>
+      <div class="field">
+        <label for="dcToken">Token</label>
+        <input type="password" id="dcToken" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán token bot lấy ở Developer Portal">
+      </div>
+      <div class="row">
+        <button class="primary" id="dcSaveToken">Lưu token</button>
+        <button class="danger" id="dcDelToken">Xoá token</button>
+      </div>
+      <details class="dc-help">
+        <summary>Cách tạo bot Discord</summary>
+        <ol>
+          <li>Vào <b>discord.com/developers/applications</b>, bấm <b>New Application</b> và đặt tên.</li>
+          <li>Mở mục <b>Bot</b>, bấm <b>Reset Token</b> rồi sao chép token, dán vào ô phía trên và bấm <b>Lưu token</b>.</li>
+          <li>Cũng ở mục <b>Bot</b>, kéo xuống <b>Privileged Gateway Intents</b> và bật <b>Message Content Intent</b> (để bot đọc lệnh) cùng <b>Server Members Intent</b> (để chào thành viên mới). Bấm <b>Save Changes</b>.</li>
+          <li>Quay lại đây bấm <b>Mời bot vào server</b>, chọn server của bạn rồi cho phép.</li>
+          <li>Bấm <b>Bật</b>. Vào server gõ <b>!help</b> để xem lệnh.</li>
+        </ol>
+        <p>Đừng đưa token cho ai. Ai có token là điều khiển được bot. Lỡ lộ thì bấm Reset Token và lưu lại token mới.</p>
+      </details>
+
+      <h3>Cài đặt bot</h3>
+      <div class="field">
+        <label for="dcName">Tên bot</label>
+        <input type="text" id="dcName" maxlength="40">
+      </div>
+      <div class="field">
+        <label for="dcPrefix">Ký tự lệnh</label>
+        <input type="text" id="dcPrefix" maxlength="3" style="max-width:6rem">
+      </div>
+      <label class="check"><input type="checkbox" id="dcAuto"> Tự bật khi server khởi động lại</label>
+
+      <h3>Chào thành viên mới</h3>
+      <p class="hint">Khi có người vào server, bot gửi lời chào vào một kênh. Áp dụng ngay khi bấm Lưu, không cần tắt bật bot. Quản trị viên server cũng chỉnh riêng từng server bằng lệnh <b>!welcome</b> trong Discord.</p>
+      <label class="check"><input type="checkbox" id="dcWelcomeOn"> Bật lời chào thành viên mới</label>
+      <div class="field">
+        <label for="dcWelcomeChannel">Kênh chào</label>
+        <input type="text" id="dcWelcomeChannel" maxlength="100" autocomplete="off" placeholder="Tên kênh hoặc ID. Để trống = kênh hệ thống của server">
+      </div>
+      <div class="field">
+        <label for="dcWelcomeMsg">Nội dung</label>
+        <textarea id="dcWelcomeMsg" maxlength="1000" placeholder="Để trống = câu mặc định. Dùng {user} {name} {server} {count}"></textarea>
+      </div>
+      <p class="hint"><b>{user}</b> nhắc tên người mới · <b>{name}</b> tên (không nhắc) · <b>{server}</b> tên server · <b>{count}</b> số thành viên.</p>
+
+      <div class="row">
+        <button class="primary" id="dcSave">Lưu cài đặt</button>
+        <button class="danger" id="dcDelete">Xoá bot</button>
+      </div>
+
+      <h3>Nhật ký</h3>
+      <div class="log" id="dcLog"><div class="empty">Chưa có gì.</div></div>
     </section>
   </div>
 

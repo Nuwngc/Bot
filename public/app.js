@@ -113,10 +113,11 @@ const coin = (n) => Number(n || 0).toLocaleString("vi-VN") + " coin";
 
 /* ---------- Thanh toán ---------- */
 
-const PRODUCT_NAMES = { fb: "Facebook", zalo: "Zalo" };
+const PRODUCT_NAMES = { fb: "Facebook", zalo: "Zalo", discord: "Discord" };
 let billingData = null;
 
 function expiryLine(st) {
+  if (st.noPay) return "Không tính phí";
   if (st.unlimited) return "Không giới hạn (quản trị)";
   if (st.active) return `Còn ${st.daysLeft} ngày · hết hạn ${fmtDate(st.expires)}`;
   if (st.expires) return `Đã hết hạn từ ${fmtDate(st.expires)}`;
@@ -257,7 +258,7 @@ async function showUserBots(userId) {
         <span class="tag ${x.active ? "ok" : "off"}">${esc(expiryLine(x))}</span>
         ${x.locked ? '<span class="tag off">đang khoá</span>' : ""}
         <span class="spacer"></span>
-        <button data-act="ext" data-id="${userId}" data-product="${x.product}" data-bot="${x.id}" data-name="${esc(x.name)}">+ ngày</button>
+        ${x.noPay ? "" : `<button data-act="ext" data-id="${userId}" data-product="${x.product}" data-bot="${x.id}" data-name="${esc(x.name)}">+ ngày</button>`}
         <button data-act="lockbot" data-id="${userId}" data-product="${x.product}" data-bot="${x.id}" data-on="${x.locked ? 0 : 1}">${x.locked ? "Mở khoá" : "Khoá"}</button>
         ${x.running ? `<button class="danger" data-act="stopbot" data-id="${userId}" data-product="${x.product}" data-bot="${x.id}">Dừng</button>` : ""}
       </div>`
@@ -278,6 +279,7 @@ async function loadUsers() {
       ${u.role === "admin" ? '<span class="tag">quản trị</span>' : ""}
       ${u.bots.fbTotal ? `<span class="tag">FB ${u.bots.fbRunning}/${u.bots.fbTotal}</span>` : ""}
       ${u.bots.zaloTotal ? `<span class="tag">Zalo ${u.bots.zaloRunning}/${u.bots.zaloTotal}</span>` : ""}
+      ${u.bots.discordTotal ? `<span class="tag">Discord ${u.bots.discordRunning}/${u.bots.discordTotal}</span>` : ""}
       ${u.bots.fbTotal ? `<span class="tag">FB đã trả ${u.bots.fbPaid}/${u.bots.fbTotal}</span>` : ""}
       ${u.bots.zaloTotal ? `<span class="tag">Zalo đã trả ${u.bots.zaloPaid}/${u.bots.zaloTotal}</span>` : ""}
       <span class="spacer"></span>
@@ -455,7 +457,7 @@ $("orders").addEventListener("click", async (e) => {
 /* ---------- Admin: ẩn mục với người dùng thường ---------- */
 
 const SECTIONS = {
-  fb: "Facebook", zalo: "Zalo", wallet: "Nạp tiền", linkcoin: "Vượt link", shop: "Shop acc",
+  fb: "Facebook", zalo: "Zalo", discord: "Discord", wallet: "Nạp tiền", linkcoin: "Vượt link", shop: "Shop acc",
   rank: "Xếp hạng", plan: "Thanh toán", tools: "Công cụ", guide: "Hướng dẫn", profile: "Cá nhân",
 };
 

@@ -7,6 +7,8 @@ const { bootstrapAdmin } = require("./server/auth");
 const billing = require("./server/billing");
 const manager = require("./src/bot/manager");
 const zalo = require("./server/zalo");
+const discord = require("./src/bot/discordManager");
+const { dq: discordRows, welcomeOf } = require("./server/discordBots");
 const { fq, uidOf, aiConfig } = require("./server/fbBots");
 const userBots = require("./server/userBots");
 
@@ -37,8 +39,9 @@ async function autostartBots() {
 
   const fbRows = fq.allAutostart.all();
   const zlRows = zalo.zq.allAutostart.all();
-  if (fbRows.length + zlRows.length === 0) return;
-  console.log(`[boot] Tu bat ${fbRows.length} bot FB, ${zlRows.length} bot Zalo...`);
+  const dcRows = discordRows.allAutostart.all();
+  if (fbRows.length + zlRows.length + dcRows.length === 0) return;
+  console.log(`[boot] Tu bat ${fbRows.length} bot FB, ${zlRows.length} bot Zalo, ${dcRows.length} bot Discord...`);
 
   // Chi bat bot con han (moi bot thanh toan rieng)
   const allowed = (row) => {
@@ -77,6 +80,27 @@ async function autostartBots() {
       console.log(`[boot] fb #${row.id}: OK`);
     } catch (err) {
       console.error(`[boot] fb #${row.id}: ${err?.message || err}`);
+    }
+  }
+
+  // Discord: chua tinh phi, chi can tai khoan con hoat dong va muc khong bi admin an
+  for (const row of dcRows) {
+    const user = q.userById.get(row.user_id);
+    if (!user || !user.active) continue;
+    try {
+      const token = decrypt(row.token_enc);
+      if (!token) continue;
+      const r = await discord.start(row.id, {
+        token,
+        ownerId: row.user_id,
+        prefix: row.prefix,
+        welcome: () => welcomeOf(discordRows.byId.get(row.id)),
+        ...aiConfig(row.user_id),
+      });
+      if (r && !r.cancelled) discordRows.setInfo.run(r.botUid, r.botTag || null, row.id);
+      console.log(`[boot] discord #${row.id}: OK`);
+    } catch (err) {
+      console.error(`[boot] discord #${row.id}: ${err?.message || err}`);
     }
   }
 }
@@ -122,6 +146,7 @@ function shutdown(sig) {
   console.log(`\n[boot] Nhan ${sig}, dang dung cac bot...`);
   manager.stopAll();
   zalo.stopAll();
+  discord.stopAll();
   setTimeout(() => process.exit(0), 1000);
 }
 

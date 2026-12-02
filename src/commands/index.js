@@ -29,6 +29,7 @@ function loadBuiltins(onLog = () => {}) {
         start: mod.start,
         run: mod.run,
         onEvent: mod.onEvent,
+        platforms: mod.platforms || null,   // vi du ["discord"]: chi nap cho nen tang do
         file: "builtin/" + file,
       };
       for (const key of [command, ...entry.aliases]) out.set(key, entry);

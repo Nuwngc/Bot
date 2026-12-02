@@ -7,6 +7,8 @@ const auth = require("./auth");
 const userBots = require("./userBots");
 const { fq } = require("./fbBots");
 const zaloMod = require("./zalo");
+const discordMod = require("../src/bot/discordManager");
+const { dq } = require("./discordBots");
 const botManager = require("../src/bot/manager");
 const presence = require("./presence");
 const emailAuth = require("./emailAuth");
@@ -93,7 +95,7 @@ emailAuth.registerAdmin(router, auth.requireAdmin);
  * Cac muc admin co the an voi nguoi dung thuong. Khoa trung ten tab tren web; trang thai luu o setting "hide_<khoa>" ("1" = dang an).
  * Admin luon thay het.
  */
-const HIDEABLE = ["fb", "zalo", "wallet", "linkcoin", "shop", "rank", "plan", "tools", "guide", "profile"];
+const HIDEABLE = ["fb", "zalo", "discord", "wallet", "linkcoin", "shop", "rank", "plan", "tools", "guide", "profile"];
 
 /** Muc nao nguoi dung nay duoc thay */
 function sectionsFor(user) {
@@ -120,11 +122,13 @@ router.get("/stats", (req, res) => {
   const sec = sectionsFor(req.user);
   const fb = sec.fb ? botManager.activeCount() : null;
   const zalo = sec.zalo ? zaloMod.activeCount() : null;
+  const discord = sec.discord ? discordMod.activeCount() : null;
   res.json({
     online: presence.onlineCount(),
-    botsRunning: (fb || 0) + (zalo || 0),
+    botsRunning: (fb || 0) + (zalo || 0) + (discord || 0),
     fb,
     zalo,
+    discord,
   });
 });
 
@@ -327,6 +331,19 @@ router.get("/admin/users/:id/bots", auth.requireAdmin, (req, res) => {
       running: ["running", "starting"].includes(zaloMod.status(z.id).status),
       ...billing.botStatus(user, z),
     })),
+    // Discord chua tinh phi: khong co han dung, giao dien admin khong hien nut "+ ngay"
+    ...dq.byUser.all(user.id).map((d) => ({
+      product: "discord",
+      id: d.id,
+      name: d.name,
+      locked: !!d.locked,
+      running: ["running", "starting"].includes(discordMod.status(d.id).status),
+      active: true,
+      unlimited: true,
+      expires: null,
+      daysLeft: null,
+      noPay: true,
+    })),
   ];
   res.json({ bots });
 });
@@ -335,6 +352,7 @@ router.get("/admin/users/:id/bots", auth.requireAdmin, (req, res) => {
 function adminBotRow(product, id) {
   if (product === "fb") return fq.byId.get(Number(id));
   if (product === "zalo") return zaloMod.zq.byId.get(Number(id));
+  if (product === "discord") return dq.byId.get(Number(id));
   return null;
 }
 
@@ -343,7 +361,7 @@ router.post("/admin/bots/:product/:id/flags", auth.requireAdmin, (req, res) => {
   const row = adminBotRow(req.params.product, req.params.id);
   if (!row) return res.status(404).json({ error: "Khong tim thay bot" });
   const locked = req.body?.locked ? 1 : 0;
-  (req.params.product === "fb" ? fq : zaloMod.zq).setFlags.run(locked, row.id);
+  (req.params.product === "fb" ? fq : req.params.product === "discord" ? dq : zaloMod.zq).setFlags.run(locked, row.id);
   res.json({ ok: true, locked: !!locked });
 });
 
@@ -352,6 +370,7 @@ router.post("/admin/bots/:product/:id/stop", auth.requireAdmin, (req, res) => {
   const row = adminBotRow(req.params.product, req.params.id);
   if (!row) return res.status(404).json({ error: "Khong tim thay bot" });
   if (req.params.product === "fb") botManager.stop(row.id);
+  else if (req.params.product === "discord") discordMod.stop(row.id);
   else zaloMod.stop(row.id);
   res.json({ ok: true });
 });

@@ -232,7 +232,7 @@ button.wide { width: 100%; }
 .list-head h2 { margin: 0; }
 .list-head button { flex: none; padding: .5rem .9rem; font-size: .85rem; }
 
-.bots { display: grid; gap: .6rem; margin: .85rem 0 1.5rem; }
+.bots { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; margin: .85rem 0 1.5rem; }   /* minmax(0,…): dòng phụ dài không làm thẻ rộng hơn màn hình */
 .bots .empty { color: var(--dim); font-size: .9rem; grid-column: 1 / -1; }
 
 .bot-card {
@@ -364,7 +364,7 @@ button.wide { width: 100%; }
 .login-card .note { position: static; transform: none; width: auto; margin-bottom: 1rem; box-shadow: none; animation: none; }
 
 @media (min-width: 760px) {
-  .bots { grid-template-columns: 1fr 1fr; }
+  .bots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .plan-row { grid-template-columns: 1fr 1fr; }
@@ -1118,7 +1118,7 @@ html body details.gd-sec[open], html body details.tl-card[open] { border-color: 
   .topbar { position: static; min-height: 0; padding: .35rem 0; margin: 0 0 1rem; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .page-title { display: block; margin-right: auto; font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; }
   .live { margin: 0 0 1.25rem; }
-  .bots { grid-template-columns: repeat(2, 1fr); }
+  .bots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
   /* menu gọn hơn để đủ chỗ cho cả mục Quản trị; mục đang chọn tự cuộn vào tầm nhìn, không bị nút Đăng xuất che */
@@ -1278,3 +1278,11 @@ body:has(> .drawer) .top-actions .skin-btn { display: none; }   /* trang có men
 .drawer-brand .wm small { display: none; }
 
 .wallet-chip[hidden] { display: none; }   /* admin ẩn mục Nạp tiền */
+
+/* Hướng dẫn tạo bot Discord (gập lại được) */
+.dc-help { margin: .75rem 0 1rem; font-size: .9rem; }
+.dc-help summary { cursor: pointer; font-weight: 600; padding: .35rem 0; }
+.dc-help ol { margin: .4rem 0 .6rem 1.2rem; padding: 0; display: grid; gap: .45rem; }
+.dc-help p { color: var(--dim); margin: .25rem 0 0; }
+.bot-main { min-width: 0; }                   /* chữ dài (tên bot Discord, số server, thời gian chạy) tự xuống dòng thay vì tràn ra ngoài màn hình */
+.bot-sub, .bot-name { overflow-wrap: anywhere; }

@@ -7,13 +7,16 @@ const { makeStore } = require("./store");
 /**
  * Moi bot co router rieng -> state game khong lan sang bot khac.
  */
-function createRouter({ prefix = "!", aiKey, aiModel, aiSystem, ownerId = 0, onLog = () => {} }) {
+function createRouter({ prefix = "!", aiKey, aiModel, aiSystem, ownerId = 0, onLog = () => {}, platform = "messenger", ext = {} }) {
   const PREFIX = prefix;
   const activeGames = new Map();  // threadId -> game
   const dmRoutes = new Map();     // userId -> game (hanh dong dem ma soi)
   const aiReply = createAI({ apiKey: aiKey, model: aiModel, systemPrompt: aiSystem, onLog });
   const modules = new Map();
-  for (const [key, mod] of loadBuiltins(onLog)) modules.set(key, mod);
+  for (const [key, mod] of loadBuiltins(onLog)) {
+    if (mod.platforms && !mod.platforms.includes(platform)) continue; // lenh chi danh cho nen tang khac
+    modules.set(key, mod);
+  }
 
   // Admin cua bot: FB user id trong BOT_ADMINS (cach nhau dau phay) hoac store "settings" key "admins"
   function isAdmin(userId) {
@@ -177,6 +180,7 @@ Tag bot trong tin nhan bat ky de hoi AI.`;
   /** Moi truong ma module nhan duoc - co chu dinh giu toi thieu */
   function moduleCtx() {
     return {
+      ...ext,
       prefix: PREFIX,
       isAdmin,
       ai: (text) => aiReply({ ...text }),

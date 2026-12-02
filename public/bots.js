@@ -62,7 +62,7 @@ function makePanel(cfg) {
     const b = selected();
     el("Detail").hidden = !b;
     if (!b) {
-      renderPay(cfg.product, null);
+      if (cfg.product) renderPay(cfg.product, null);
       return;
     }
 
@@ -85,7 +85,7 @@ function makePanel(cfg) {
       cfg.fill(b);
       st.filledFor = b.id;
     }
-    renderPay(cfg.product, b);
+    if (cfg.product) renderPay(cfg.product, b);   // bot Discord chưa tính phí nên không có khung thanh toán
   }
 
   async function load() {
@@ -152,7 +152,7 @@ function makePanel(cfg) {
     });
     if (name === null) return;
     const r = await act(cfg.base + "/bots", post({ name }), (d) =>
-      d.trial ? `Đã tạo bot, tặng ${d.trial.days} ngày dùng thử. Nhập đăng nhập bên dưới.` : "Đã tạo bot. Nhập đăng nhập bên dưới, rồi thanh toán cho bot."
+      cfg.created || (d.trial ? `Đã tạo bot, tặng ${d.trial.days} ngày dùng thử. Nhập đăng nhập bên dưới.` : "Đã tạo bot. Nhập đăng nhập bên dưới, rồi thanh toán cho bot.")
     );
     if (r) {
       st.sel = r.id;
@@ -166,13 +166,13 @@ function makePanel(cfg) {
   el("Stop").onclick = () => act(botPath(st.sel, "/stop"), post(), "Đang tắt bot…");
 
   el("Save").onclick = () =>
-    act(botPath(st.sel, "/settings"), post(cfg.settings()), "Đã lưu. Tắt rồi bật lại bot để áp dụng.", true);
+    act(botPath(st.sel, "/settings"), post(cfg.settings()), cfg.saved || "Đã lưu. Tắt rồi bật lại bot để áp dụng.", true);
 
   el("Delete").onclick = async () => {
     const b = selected();
     if (!b) return;
     const left = b.plan.active && !b.plan.unlimited ? `\nBot còn ${b.plan.daysLeft} ngày sử dụng, xoá là mất luôn.` : "";
-    const yes = await confirmBox(`Cookie đã lưu sẽ mất.${left}`, { title: `Xoá bot "${b.name}"?`, ok: "Xoá bot", danger: true });
+    const yes = await confirmBox(`${cfg.lost || "Cookie đã lưu sẽ mất."}${left}`, { title: `Xoá bot "${b.name}"?`, ok: "Xoá bot", danger: true });
     if (!yes) return;
     st.sel = null;
     st.filledFor = null;
@@ -314,9 +314,76 @@ $("zlDelLogin").onclick = async () => {
   await zl.act(zl.botPath(zl.st.sel, "/login"), { method: "DELETE" }, "Đã xoá đăng nhập Zalo.", true);
 };
 
+/* ================= Discord ================= */
+
+const dc = makePanel({
+  k: "dc",
+  base: "/discord",
+  kind: "Discord",
+  created: "Đã tạo bot. Dán token bot ở bên dưới rồi mời bot vào server.",
+  saved: "Đã lưu. Lời chào áp dụng ngay; đổi ký tự lệnh thì tắt rồi bật lại bot.",
+  lost: "Token đã lưu sẽ mất.",
+  sub(b) {
+    if (b.status === "running") return `${b.botTag ? b.botTag + " · " : ""}${b.guilds} server · chạy được ${fmtTime(b.uptimeSec)}`;
+    if (!b.hasLogin) return "chưa có token";
+    return b.botTag || "đã có token";
+  },
+  fill(b) {
+    $("dcName").value = b.name;
+    $("dcPrefix").value = b.prefix;
+    $("dcAuto").checked = b.autostart;
+    $("dcToken").value = "";
+    $("dcTokenHint").textContent = b.hasLogin
+      ? `Đã lưu token${b.botTag ? " của bot " + b.botTag : ""}. Dán token mới nếu muốn thay.`
+      : "Chưa có token. Xem “Cách tạo bot Discord” bên dưới, rồi dán token vào đây.";
+    const inv = $("dcInvite");
+    inv.hidden = !b.inviteUrl;
+    inv.dataset.url = b.inviteUrl || "";
+    $("dcWelcomeOn").checked = !!b.welcome.enabled;
+    $("dcWelcomeChannel").value = b.welcome.channel || "";
+    $("dcWelcomeMsg").value = b.welcome.message || "";
+  },
+  settings: () => ({
+    name: $("dcName").value,
+    prefix: $("dcPrefix").value,
+    autostart: $("dcAuto").checked,
+    welcome: {
+      enabled: $("dcWelcomeOn").checked,
+      channel: $("dcWelcomeChannel").value,
+      message: $("dcWelcomeMsg").value,
+    },
+  }),
+});
+
+$("dcSaveToken").onclick = async () => {
+  const token = $("dcToken").value.trim();
+  if (!token) return say("Chưa dán token", "bad");
+  $("dcSaveToken").disabled = true;
+  try {
+    await dc.act(dc.botPath(dc.st.sel, "/token"), dc.post({ token }), (d) => `Đã lưu token của bot ${d.botTag}. Bấm “Mời bot vào server”, rồi bấm Bật.`, true);
+  } finally {
+    $("dcSaveToken").disabled = false;
+  }
+};
+
+$("dcDelToken").onclick = async () => {
+  const yes = await confirmBox("Bot này sẽ bị tắt và phải nhập lại token mới chạy lại được.", {
+    title: "Xoá token Discord?",
+    ok: "Xoá token",
+    danger: true,
+  });
+  if (!yes) return;
+  await dc.act(dc.botPath(dc.st.sel, "/token"), { method: "DELETE" }, "Đã xoá token.", true);
+};
+
+$("dcInvite").onclick = () => {
+  const url = $("dcInvite").dataset.url;
+  if (url) window.open(url, "_blank", "noopener");
+};
+
 /* ================= Tab ================= */
 
-const panels = { fb, zalo: zl };
+const panels = { fb, zalo: zl, discord: dc };
 let current = "fb";
 
 const tabHidden = (name) => {

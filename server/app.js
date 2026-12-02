@@ -6,6 +6,7 @@ const session = require("express-session");
 const api = require("./routes");
 const zaloApi = require("./zaloRoutes");
 const fbApi = require("./fbRoutes");
+const discordApi = require("./discordRoutes");
 const { requireLogin } = require("./auth");
 const linkcoin = require("./linkcoin");
 
@@ -51,6 +52,7 @@ function createApp() {
 app.use("/api/site", require("./site").createRouter(express)); // thong bao tong + lien he (khach chua dang nhap cung xem duoc)
   app.use("/api/fb", fbApi);
   app.use("/api/zalo", zaloApi);
+  app.use("/api/discord", discordApi);
   app.use("/api", api);
 
   // Trang dashboard phai dang nhap moi xem duoc
