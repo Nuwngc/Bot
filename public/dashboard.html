@@ -40,7 +40,8 @@
   </div>
 
   <nav class="tabs" id="tabs">
-    <button data-tab="fb" class="on">Facebook</button>
+    <button data-tab="home" class="on">Dashboard</button>
+<button data-tab="fb">Facebook</button>
     <button data-tab="zalo">Zalo</button>
     <button data-tab="discord">Discord</button>
     <button data-tab="wallet">Nạp tiền</button>
@@ -51,7 +52,17 @@
   </nav>
 
   <!-- ================= Facebook ================= -->
-  <div class="tab" id="tab-fb">
+  <div class="tab" id="tab-home">
+<div class="hm-hero"><h2>Tự động hoá bot Zalo, Facebook và Discord</h2><p>Quản lý bot, ví coin và công cụ ở một nơi.</p><button type="button" data-go="zalo">+ Tạo bot Zalo mới</button></div>
+<div class="hm-stats" id="hmStats"></div>
+<div class="hm-cols">
+<section><h3>Công cụ và tiện ích</h3><div class="hm-grid">
+<button type="button" data-go="tools">Công cụ</button><button type="button" data-go="shop">Shop acc</button><button type="button" data-go="linkcoin">Vượt link</button><button type="button" data-go="rank">Xếp hạng</button><button type="button" data-go="discord">Bot Discord</button><button type="button" data-go="guide">Hướng dẫn</button></div></section>
+<section class="hm-pay"><h3>Nạp tiền VietQR</h3><p id="hmPay">Đang tải…</p><button type="button" data-go="wallet">Mở trang nạp tiền</button></section>
+</div>
+<section><h3>Bảng giá gia hạn bot</h3><div class="hm-grid" id="hmPrices"></div></section>
+</div>
+<div class="tab" id="tab-fb" hidden>
     <section>
       <div class="list-head">
         <h2>Bot Facebook</h2>
@@ -681,6 +692,7 @@
 <script src="/linkstats.js"></script>
 <script src="/admin-menu.js"></script>
 <script src="/ui.js"></script>
+<script src="/home.js"></script>
 <script src="/site.js" defer></script>
 </body>
 </html>

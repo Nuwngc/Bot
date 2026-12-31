@@ -41,6 +41,7 @@
 
   const ic = (d) => '<svg viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
   const ICONS = {
+    home: ic("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"),
     fb: ic("M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.7A8 8 0 1 1 21 12z"),
     zalo: ic("M4 5h16v11H9l-5 4V5zM8 9.5h8M8 12.5h5"),
     discord: ic("M7 7h10a4 4 0 0 1 4 4v4a3 3 0 0 1-5.2 2L15 16H9l-.8 1A3 3 0 0 1 3 15v-4a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M16 11.5h.01M18 13.5h.01"),

@@ -387,3 +387,27 @@ html body .sn-card .sn-btn.main:hover { background: var(--accent-strong); filter
 
 /* ---------- Giảm chuyển động nếu máy yêu cầu ---------- */
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ===== Giao diện xanh đêm - tím (theo ảnh mẫu) ===== */
+:root, html[data-theme=dark] {
+  --ink:#0d0e1f; --panel:#15162b; --card-2:#1d1f3a; --drawer:#111224; --bar:rgba(13,14,31,.9); --toast:#1d1f3a;
+  --line:#272947; --line-strong:#363961; --lamp:#8b5cf6; --lamp2:#6366f1; --accent:#8b5cf6; --accent-strong:#7c3aed;
+  --accent-soft:rgba(139,92,246,.18); --on-accent:#fff; --grad:linear-gradient(90deg,#4f5df0,#a855f7); --glow:139,92,246;
+}
+html[data-theme=light] { --lamp:#6d28d9; --accent:#6d28d9; --accent-strong:#5b21b6; --accent-soft:rgba(109,40,217,.1); --on-accent:#fff; --grad:linear-gradient(90deg,#4f46e5,#9333ea); }
+.drawer nav button.on { background:var(--grad); color:#fff; }
+.drawer nav button.on svg { color:#fff; }
+#tab-home section, .hm-stats>div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:1rem; margin:0; }
+#tab-home:not([hidden]) { display:grid; gap:1rem; }
+.hm-hero { padding:1.75rem; border-radius:14px; border:1px solid var(--line-strong); background:radial-gradient(circle at 85% 50%,rgba(168,85,247,.45),transparent 45%),var(--panel); }
+.hm-hero h2 { margin:0 0 .4rem; font-size:clamp(1.3rem,3vw,1.9rem); }
+#tab-home button { background:var(--card-2); color:var(--paper); border:1px solid var(--line-strong); border-radius:8px; padding:.65rem 1rem; }
+#tab-home .hm-hero button, #tab-home .hm-pay button { background:var(--grad); color:#fff; border:0; }
+.hm-stats, .hm-grid, .hm-cols { display:grid; gap:.75rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.hm-stats span, .hm-plan span, .hm-plan small { display:block; color:var(--dim); font-size:.82rem; }
+.hm-stats b, .hm-plan b { font-size:1.45rem; }
+.hm-plan { border:1px solid var(--line-strong); border-radius:10px; padding:.9rem; }
+.hm-plan b { color:var(--lamp); }
+.hm-pay { border-color:var(--lamp)!important; }
+@media (max-width:759px) { .hm-cols { grid-template-columns:1fr; } }
+@media (min-width:1100px) { .hm-stats { grid-template-columns:repeat(4,1fr); } .wrap { max-width:80rem; } }

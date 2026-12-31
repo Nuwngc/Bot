@@ -384,7 +384,7 @@ $("dcInvite").onclick = () => {
 /* ================= Tab ================= */
 
 const panels = { fb, zalo: zl, discord: dc };
-let current = "fb";
+let current = "home";
 
 const tabHidden = (name) => {
   const b = $("tabs").querySelector(`button[data-tab="${name}"]`);
