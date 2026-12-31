@@ -9,7 +9,7 @@
  */
 
 const { lockConfig, neuterBackups } = require("../src/adapters/fca");
-const fca = require("@dongdev/fca-unofficial");
+const fca = require("../src/adapters/fca-off");
 const login = typeof fca === "function" ? fca : fca.login;
 
 function loginWithPassword(email, password) {

@@ -73,7 +73,7 @@ function neuterBackups() {
 // Khoa config va chan backup TRUOC khi nap thu vien
 lockConfig();
 neuterBackups();
-const fca = require("@dongdev/fca-unofficial");
+const fca = require("./fca-off");
 const login = typeof fca === "function" ? fca : fca.login;
 
 const OPTIONS = {
